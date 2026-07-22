@@ -21,7 +21,7 @@ python -m kubework kv
 
 ## Authentication
 
-Requires `AZURE_SUBSCRIPTION_ID` (or `CONGAOPS_ENVIRONMENT`, see below).
+Requires `AZURE_SUBSCRIPTION_ID` (or `KUBEWORK_ENVIRONMENT`, see below).
 
 Credential chain:
 
@@ -35,7 +35,7 @@ Credential chain:
 ## Multi-environment
 
 ```env
-CONGAOPS_ENVIRONMENT=dev:sub1,prod:sub2
+KUBEWORK_ENVIRONMENT=dev:sub1,prod:sub2
 ```
 
 When multiple environments are defined, an interactive picker is shown at

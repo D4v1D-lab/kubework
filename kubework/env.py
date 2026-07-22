@@ -4,7 +4,7 @@ from kubework.display import console
 
 
 def resolve_subscription() -> str | None:
-    raw = os.environ.get("CONGAOPS_ENVIRONMENT")
+    raw = os.environ.get("KUBEWORK_ENVIRONMENT")
     if raw:
         return _pick_from_environments(raw)
 
@@ -25,7 +25,7 @@ def _pick_from_environments(raw: str) -> str | None:
         environments[name.strip()] = sub.strip()
 
     if not environments:
-        console.print("[red]CONGAOPS_ENVIRONMENT is set but has no valid name:sub pairs[/red]")
+        console.print("[red]KUBEWORK_ENVIRONMENT is set but has no valid name:sub pairs[/red]")
         return None
 
     if len(environments) == 1:

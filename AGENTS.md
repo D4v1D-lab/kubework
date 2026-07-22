@@ -20,7 +20,7 @@ kubework/
   cli.py        # interactive menu + slug dispatch + flow handlers
   auth/
     identity.py # get_credential() — ChainedTokenCredential factory
-  env.py        # resolve_subscription() — CONGAOPS_ENVIRONMENT or env var
+  env.py        # resolve_subscription() — KUBEWORK_ENVIRONMENT or env var
   models.py     # ValidationResult dataclass
   storage.py    # validate_storage() — Azure mgmt plane checks
   kubernetes.py # validate_manifest() — local YAML + validate_live_deployments()
@@ -44,7 +44,7 @@ to menu.
 
 ## Environment selection
 
-`CONGAOPS_ENVIRONMENT=dev:sub1,prod:sub2` overrides `AZURE_SUBSCRIPTION_ID`.
+`KUBEWORK_ENVIRONMENT=dev:sub1,prod:sub2` overrides `AZURE_SUBSCRIPTION_ID`.
 When multiple environments are defined, an interactive picker is shown before
 the main menu. Single-entry sets are auto-selected.
 

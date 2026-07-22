@@ -6,7 +6,7 @@ from kubework.env import resolve_subscription
 
 @patch("kubework.env._pick_from_environments")
 def test_resolve_uses_congaops(mock_pick):
-    with patch.dict(os.environ, {"CONGAOPS_ENVIRONMENT": "dev:sub1"}):
+    with patch.dict(os.environ, {"KUBEWORK_ENVIRONMENT": "dev:sub1"}):
         resolve_subscription()
         mock_pick.assert_called_once_with("dev:sub1")
 
