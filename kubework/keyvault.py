@@ -8,6 +8,9 @@ from kubework.models import ValidationResult
 def validate_secret(
     vault_url: str, secret_name: str, credential
 ) -> list[ValidationResult]:
+    if not vault_url.startswith("https://"):
+        return [ValidationResult("KeyVault URL", "fail", "Vault URL must use HTTPS")]
+
     try:
         client = SecretClient(vault_url=vault_url, credential=credential)
     except Exception as e:
