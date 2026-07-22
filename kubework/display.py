@@ -16,7 +16,16 @@ _STATUS_STYLES = {
 }
 
 
-def show_results(results: list[ValidationResult], title: str):
+def mask_subscription(sub: str) -> str:
+    clean = sub.replace("-", "")
+    if len(clean) > 4:
+        return f"***{clean[-4:]}"
+    return "***" + clean[-min(len(clean), 4):]
+
+
+def show_results(results: list[ValidationResult], title: str, subscription: str | None = None):
+    if subscription:
+        title = f"{title}  (sub: {mask_subscription(subscription)})"
     table = Table(title=title, box=ROUNDED, title_style="bold cyan")
     table.add_column("Check", style="cyan", width=30)
     table.add_column("Status", width=10)

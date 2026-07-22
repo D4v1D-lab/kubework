@@ -100,3 +100,47 @@ def validate_manifest(path: str) -> list[ValidationResult]:
         results.extend(_check_container(container))
 
     return results
+
+
+def validate_live_deployments(namespace: str = "default") -> list[ValidationResult]:
+    try:
+        import kubernetes
+    except ImportError:
+        return [ValidationResult("Connect to cluster", "error", "kubernetes package not installed")]
+    try:
+        kubernetes.config.load_kube_config()
+        apps_v1 = kubernetes.client.AppsV1Api()
+        deployments = apps_v1.list_namespaced_deployment(namespace=namespace)
+        results = [
+            ValidationResult(
+                "Connect to cluster", "pass", f"Connected to {kubernetes.config.list_kube_config_contexts()[1]['context']['cluster']}"
+            )
+        ]
+    except Exception as e:
+        return [ValidationResult("Connect to cluster", "fail", str(e))]
+
+    if not deployments.items:
+        results.append(ValidationResult("Deployments found", "pass", "No deployments in namespace"))
+        return results
+
+    results.append(ValidationResult("Deployments found", "pass", f"Found {len(deployments.items)} deployment(s)"))
+
+    for dep in deployments.items:
+        name = dep.metadata.name
+        ready = dep.status.ready_replicas or 0
+        desired = dep.spec.replicas or 0
+        if ready == desired and desired > 0:
+            results.append(ValidationResult(f"  {name} replicas", "pass", f"{ready}/{desired} ready"))
+        else:
+            results.append(ValidationResult(f"  {name} replicas", "warn", f"{ready}/{desired} ready"))
+
+        containers = dep.spec.template.spec.containers
+        for c in containers:
+            if "latest" in c.image:
+                results.append(ValidationResult(f"  {name}/{c.name} image tag", "warn", f"{c.image} uses 'latest'"))
+            if not c.resources or not (c.resources.limits or c.resources.requests):
+                results.append(ValidationResult(f"  {name}/{c.name} resources", "warn", "No resource limits set"))
+            if not c.liveness_probe and not c.readiness_probe:
+                results.append(ValidationResult(f"  {name}/{c.name} probes", "warn", "No probes configured"))
+
+    return results

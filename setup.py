@@ -11,6 +11,7 @@ setup(
         "azure-identity>=1.12",
         "azure-mgmt-storage>=21.0",
         "azure-keyvault-secrets>=4.7",
+        "kubernetes>=30.0",
         "pyyaml>=6.0",
         "rich>=13.0",
     ],

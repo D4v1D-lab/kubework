@@ -1,3 +1,3 @@
-from kubework.cli import interactive_menu
+from kubework.cli import main
 
-interactive_menu()
+main()
